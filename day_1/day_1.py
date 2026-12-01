@@ -1,13 +1,24 @@
+import operator
 import os
 import sys
 def main():
     ids = get_input()
-    # Make map of id to count
+    # Make dictionary of id to count
+    id_to_count = {}
+    for id in ids:
+        if id_to_count.get(id):
+            id_to_count[id] += 1
+        else:
+            id_to_count[id] = 1
     
-    # Sort the map by count
+    sorted_ids = []
+    for item in sorted(id_to_count.items(), key=operator.itemgetter(1), reverse = True):
+        sorted_ids.append(int(item[0]))
     
-    # Get the top 3 ids
-    print(ids)
+    # Get the most common ids
+    print(sorted_ids[0] * sorted_ids[1] * sorted_ids[2])
+    # Get the last common ids
+    print(sorted_ids[-3] * sorted_ids[-2] * sorted_ids[-1] )
     
 def get_input():
     input = []
@@ -16,7 +27,7 @@ def get_input():
             line = f.readline()
             if not line:
                 break
-            input.append(int(line.strip()))
+            input.append(line.strip())
     return input
     
 if __name__ == "__main__":
