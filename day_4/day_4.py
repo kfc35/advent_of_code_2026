@@ -7,6 +7,9 @@ def main():
     
     print(f"Part One: {reduce(lambda x, y: x + y, map(min_instruction_len, barcodes))}")
     
+    barcode = reduce(lambda x, y: x + y, barcodes)
+    print(f"Part Two: {min_instruction_len(barcode)}")
+    
 def get_input() -> list :
     barcodes: list = []
     with open(os.path.join(sys.path[0], "input.txt")) as f:
@@ -36,21 +39,18 @@ def min_instruction_len(barcode: str) -> int:
         if result is not None:
             # If possible, create the instruction that can be used to generate the barcode.
             # Else, we need to continue searching for a prefix pattern.
-            # print(f"{pattern} matches all of {test_str}!")
             matches = re.findall(base_regex_pattern, test_str)
             instruction = base_instruction[:]
             correct = True
-            # print(f"matches: {matches}")
             for match in matches:
                 for idx, character in enumerate(match):
                     if instruction[idx] == '?' and character != '?':
                         instruction[idx] = character
                     elif instruction[idx] != '?' and instruction[idx] != character and character != '?':
-                        # print(f"instruction {instruction} conflicts with {match} at index {idx}")
                         correct = False
                         break
             if correct:
-                print(f"The instruction \"{reduce(lambda x, y: x + y, instruction)}\" will be used to print \"{barcode}\".")
+                # print(f"The instruction \"{reduce(lambda x, y: x + y, instruction)}\" will be used to print \"{barcode}\".")
                 return len(instruction)
     print(f"Did not find a match, which should not happen!")
     return len(base_instruction)
