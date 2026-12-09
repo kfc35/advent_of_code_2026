@@ -13,6 +13,13 @@ def main():
     debug_board(board)
     print(f"Part One: {calculate_time_to_print(board)}")
     
+    # Part Two
+    # Start from the top left and try to walk the whole graph making decisions.
+    # At junction points, check if you'd split the graph. Make separate realities and try them.
+    # The thing is, there might not be an easy way to check that the graph gets split
+    # So you might just have to keep going until it makes a cycle and then see if the count of the cycle's path
+    # is equal to the number of non # symbols in the graph.
+    
 def calculate_time_to_print(board: list[list[str]]) -> int:
     time = 0
     for row_index, row in enumerate(board):
